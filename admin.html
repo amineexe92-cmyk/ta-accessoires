@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA ACCESSOIRES - Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#f3f4f6;margin:0;padding:18px;color:#222}
+main{max-width:600px;margin:auto}
+h1{text-align:center;color:#111}
+.box{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 2px 10px #ddd}
+input,textarea,button{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#111;color:white;border:0;font-weight:bold}
+.delete{background:#b91c1c}
+.edit{background:#2563eb}
+.product{border-top:1px solid #ddd;padding:12px 0}
+.product img{max-width:100px;max-height:100px;object-fit:cover}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>TA ACCESSOIRES</h1>
+<div class="box" id="loginBox">
+<h2>دخول المدير</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة السر">
+<button onclick="login()">دخول</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="box">
+<h2>إضافة / تعديل منتج</h2>
+<input id="name" placeholder="اسم المنتج">
+<textarea id="description" placeholder="وصف المنتج"></textarea>
+<input id="price" type="number" placeholder="السعر">
+<input id="stock" type="number" placeholder="الكمية">
+<input id="category" placeholder="الصنف">
+<input id="image_url" placeholder="رابط صورة المنتج (اختياري)">
+<button onclick="saveProduct()">حفظ المنتج</button>
+<button onclick="clearForm()" style="background:#666">إلغاء التعديل</button>
+<p id="message"></p>
+</div>
+
+<div class="box">
+<h2>المنتجات</h2>
+<div id="products">جاري التحميل...</div>
+</div>
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://fqjahzaipldqcobztcpo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_euew1wqHTtf2PdQyNLuu0A_t_gYkvTi";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let editingId = null;
+
+async function login(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const {error} = await db.auth.signInWithPassword({email,password});
+  document.getElementById("loginMessage").textContent =
+    error ? "خطأ: " + error.message : "";
+  if(!error) await checkLogin();
+}
+
+async function checkLogin(){
+  const {data:{session}} = await db.auth.getSession();
+  document.getElementById("loginBox").classList.toggle("hidden",!!session);
+  document.getElementById("dashboard").classList.toggle("hidden",!session);
+  if(session) loadProducts();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function loadProducts(){
+  const area = document.getElementById("products");
+  area.textContent = "جاري التحميل...";
+  const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
+  if(error){area.textContent="خطأ: "+error.message;return;}
+  area.innerHTML = "";
+  if(!data.length){area.textContent="مازال ما كاين حتى منتج.";return;}
+  data.forEach(p=>{
+    const item=document.createElement("div");
+    item.className="product";
+    item.innerHTML=`
+      <strong>${safe(p.name)}</strong><br>
+      ${p.image_url ? `<img src="${safe(p.image_url)}" alt="">` : ""}
+      <p>السعر: ${safe(p.price)} دج</p>
+      <p>الكمية: ${safe(p.stock)}</p>
+      <p>${safe(p.description)}</p>
+      <button class="edit" onclick="editProduct(${Number(p.id)})">تعديل</button>
+      <button class="delete" onclick="deleteProduct(${Number(p.id)})">حذف</button>
+    `;
+    area.appendChild(item);
+  });
+}
+
+async function saveProduct(){
+  const product={
+    name:document.getElementById("name").value.trim(),
+    description:document.getElementById("description").value.trim(),
+    price:Number(document.getElementById("price").value),
+    stock:Number(document.getElementById("stock").value),
+    category:document.getElementById("category").value.trim(),
+    image_url:document.getElementById("image_url").value.trim()
+  };
+  if(!product.name || !document.getElementById("price").value ||
+     !document.getElementById("stock").value){
+    document.getElementById("message").textContent="عمر اسم المنتج والسعر والكمية.";
+    return;
+  }
+  let result;
+  if(editingId){
+    result=await db.from("products").update(product).eq("id",editingId);
+  }else{
+    result=await db.from("products").insert(product);
+  }
+  document.getElementById("message").textContent =
+    result.error ? "خطأ: "+result.error.message : "تم الحفظ بنجاح ❤️";
+  if(!result.error){clearForm();loadProducts();}
+}
+
+async function editProduct(id){
+  const {data,error}=await db.from("products").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
+  editingId=id;
+  document.getElementById("name").value=data.name||"";
+  document.getElementById("description").value=data.description||"";
+  document.getElementById("price").value=data.price??"";
+  document.getElementById("stock").value=data.stock??"";
+  document.getElementById("category").value=data.category||"";
+  document.getElementById("image_url").value=data.image_url||"";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteProduct(id){
+  if(!confirm("متأكد تحب تحذف هذا المنتج؟"))return;
+  const {error}=await db.from("products").delete().eq("id",id);
+  if(error)alert(error.message);
+  else loadProducts();
+}
+
+function clearForm(){
+  editingId=null;
+  ["name","description","price","stock","category","image_url"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+  document.getElementById("message").textContent="";
+}
+
+db.auth.onAuthStateChange(()=>checkLogin());
+checkLogin();
+</script>
+</body>
+</html>
