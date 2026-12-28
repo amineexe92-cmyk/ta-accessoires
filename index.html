@@ -1,114 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TA ACCESSOIRES</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8f6f2;
-      color: #222;
-    }
-    header {
-      background: #171717;
-      color: white;
-      padding: 22px 15px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 28px;
-      letter-spacing: 2px;
-    }
-    header p {
-      color: #d8b878;
-      margin-bottom: 0;
-    }
-    nav {
-      background: #252525;
-      text-align: center;
-      padding: 13px;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 12px;
-    }
-    .hero {
-      text-align: center;
-      padding: 65px 20px;
-      background: linear-gradient(135deg, #292929, #555044);
-      color: white;
-    }
-    .hero h2 {
-      font-size: 30px;
-      margin: 0 0 15px;
-    }
-    .hero p {
-      color: #eee;
-      line-height: 1.8;
-    }
-    .section {
-      padding: 35px 18px;
-      text-align: center;
-    }
-    .section h2 {
-      font-size: 25px;
-    }
-    .empty {
-      background: white;
-      padding: 35px 15px;
-      border-radius: 12px;
-      max-width: 500px;
-      margin: 20px auto;
-      box-shadow: 0 3px 15px #00000010;
-    }
-    footer {
-      background: #171717;
-      color: white;
-      text-align: center;
-      padding: 22px;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA ACCESSOIRES</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f8f6f2;color:#222}
+header{background:#171717;color:white;text-align:center;padding:25px}
+header h1{margin:0;font-size:28px}
+header p{color:#d8b878}
+nav{background:#252525;text-align:center;padding:14px}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#292929,#65563b);color:white}
+.hero h2{font-size:27px}
+.hero p{line-height:1.8}
+.section{padding:30px 15px;text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;max-width:1000px;margin:auto}
+.card{background:white;border-radius:12px;padding:12px;box-shadow:0 3px 12px #0001;text-align:center}
+.card img{width:100%;height:160px;object-fit:contain;border-radius:8px}
+.card h3{margin:12px 0 7px}
+.price{font-weight:bold;color:#a47b35;font-size:19px}
+.order{display:block;background:#16834a;color:white;text-decoration:none;padding:12px;border-radius:8px;margin-top:12px}
+.status{padding:25px;background:white;border-radius:10px;max-width:500px;margin:15px auto}
+footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:30px}
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>TA ACCESSOIRES</h1>
-    <p>أناقتك تبدأ من التفاصيل</p>
-  </header>
+<header>
+<h1>TA ACCESSOIRES</h1>
+<p>أناقتك تبدأ من التفاصيل</p>
+</header>
 
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#products">المنتجات</a>
-    <a href="#contact">اتصل بنا</a>
-  </nav>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">اتصل بنا</a>
+</nav>
 
-  <section class="hero" id="home">
-    <h2>مرحبا بيك في TA ACCESSOIRES</h2>
-    <p>اكتشف عالم الإكسسوارات والأناقة<br>
-    منتجات مميزة بانتظارك</p>
-  </section>
+<section class="hero" id="home">
+<h2>مرحبا بيك في TA ACCESSOIRES ❤️</h2>
+<p>اكتشف عالم الإكسسوارات والأناقة<br>منتجات مميزة بانتظارك</p>
+</section>
 
-  <section class="section" id="products">
-    <h2>منتجاتنا</h2>
-    <div class="empty">
-      <h3>قريباً ❤️</h3>
-      <p>نعمل على تجهيز منتجاتنا من أجلك.</p>
-      <p>ترقبوا الجديد!</p>
-    </div>
-  </section>
+<section class="section" id="products">
+<h2>منتجاتنا</h2>
+<div id="productsList" class="products">
+<div class="status">جاري تحميل المنتجات...</div>
+</div>
+</section>
 
-  <footer id="contact">
-    <h3>TA ACCESSOIRES</h3>
-    <p>شكراً لزيارتكم ❤️</p>
-  </footer>
+<footer id="contact">
+<h3>TA ACCESSOIRES</h3>
+<p>للطلب والاستفسار تواصل معنا عبر واتساب ❤️</p>
+</footer>
 
+<script>
+const SUPABASE_URL="https://fqjahzaipldqcobztcpo.supabase.co";
+const SUPABASE_KEY="sb_publishable_euew1wqHTtf2PdQyNLuu0A_t_gYkvTi";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const whatsapp="213794778684";
+
+async function loadProducts(){
+ const list=document.getElementById("productsList");
+ const {data,error}=await db.from("products")
+   .select("id,name,description,price,stock,category,image_url")
+   .order("id",{ascending:false});
+
+ if(error){
+   list.textContent="تعذر تحميل المنتجات. حاول لاحقاً.";
+   return;
+ }
+
+ list.innerHTML="";
+ if(!data.length){
+   list.textContent="قريباً، منتجات جديدة ❤️";
+   return;
+ }
+
+ data.forEach(p=>{
+   const card=document.createElement("div");
+   card.className="card";
+
+   if(p.image_url){
+     try{
+       const url=new URL(p.image_url);
+       if(url.protocol==="https:"||url.protocol==="http:"){
+         const img=document.createElement("img");
+         img.src=url.href;
+         img.alt=p.name||"منتج";
+         card.appendChild(img);
+       }
+     }catch(e){}
+   }
+
+   const name=document.createElement("h3");
+   name.textContent=p.name||"منتج";
+   card.appendChild(name);
+
+   const desc=document.createElement("p");
+   desc.textContent=p.description||"";
+   card.appendChild(desc);
+
+   const price=document.createElement("p");
+   price.className="price";
+   price.textContent=(p.price??"") + " دج";
+   card.appendChild(price);
+
+   const order=document.createElement("a");
+   order.className="order";
+   order.textContent="اطلب عبر واتساب";
+   order.href="https://wa.me/"+whatsapp+"?text="+
+     encodeURIComponent("السلام عليكم، حاب نطلب: "+p.name);
+   order.target="_blank";
+   order.rel="noopener";
+   card.appendChild(order);
+
+   list.appendChild(card);
+ });
+}
+
+loadProducts();
+</script>
 </body>
 </html>
-
