@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -103,8 +104,10 @@ button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15p
 <label>المخزون</label>
 <input id="stock" type="number" min="0" value="0">
 
-<label>رابط الصورة</label>
-<input id="image_url" type="url" placeholder="https://...">
+<label>اختيار صورة المنتج من الهاتف</label>
+<input id="image_file" type="file" accept="image/*">
+
+<p style="font-size:13px;color:#777">حجم الصورة الأقصى 5MB. عند تعديل منتج دون اختيار صورة جديدة، تبقى صورته القديمة.</p>
 
 <button class="save" type="submit" id="saveButton">حفظ المنتج</button>
 <button class="cancel" type="button" onclick="resetForm()">إلغاء التعديل</button>
@@ -129,6 +132,7 @@ const whatsapp="213794778684";
 
 let currentUser=null;
 let editingId=null;
+let currentImageUrl=null;
 
 function toggleAdmin(){
  const panel=document.getElementById("adminPanel");
@@ -137,6 +141,35 @@ function toggleAdmin(){
 
 function message(text){
  document.getElementById("adminMessage").textContent=text;
+}
+
+async function uploadProductImage(){
+ const file=document.getElementById("image_file").files[0];
+
+ if(!file)return null;
+
+ if(!file.type.startsWith("image/")){
+ throw new Error("اختار صورة فقط");
+ }
+
+ if(file.size>5*1024*1024){
+ throw new Error("حجم الصورة لازم يكون أقل من 5MB");
+ }
+
+ const ext=file.name.split(".").pop().toLowerCase();
+ const path=crypto.randomUUID()+"."+ext;
+
+ const {error}=await db.storage
+ .from("product-images")
+ .upload(path,file,{upsert:false});
+
+ if(error)throw error;
+
+ const {data}=db.storage
+ .from("product-images")
+ .getPublicUrl(path);
+
+ return data.publicUrl;
 }
 
 async function loadProducts(){
@@ -258,13 +291,14 @@ function showManagement(){
 
 function editProduct(p){
  editingId=p.id;
+ currentImageUrl=p.image_url||null;
 
  document.getElementById("name").value=p.name||"";
  document.getElementById("description").value=p.description||"";
  document.getElementById("price").value=p.price??"";
  document.getElementById("category").value=p.category||"";
  document.getElementById("stock").value=p.stock??0;
- document.getElementById("image_url").value=p.image_url||"";
+ document.getElementById("image_file").value="";
 
  document.getElementById("formTitle").textContent="تعديل المنتج";
  document.getElementById("saveButton").textContent="حفظ التعديلات";
@@ -275,6 +309,7 @@ function editProduct(p){
 
 function resetForm(){
  editingId=null;
+ currentImageUrl=null;
  document.getElementById("productForm").reset();
  document.getElementById("stock").value=0;
  document.getElementById("formTitle").textContent="إضافة منتج جديد";
@@ -289,13 +324,20 @@ document.getElementById("productForm").addEventListener("submit",async function(
  return;
  }
 
+ const saveButton=document.getElementById("saveButton");
+ saveButton.disabled=true;
+ saveButton.textContent="جاري الحفظ...";
+
+ try{
+ const uploadedImage=await uploadProductImage();
+
  const product={
  name:document.getElementById("name").value.trim(),
  description:document.getElementById("description").value.trim(),
  price:Number(document.getElementById("price").value),
  category:document.getElementById("category").value.trim(),
  stock:Number(document.getElementById("stock").value||0),
- image_url:document.getElementById("image_url").value.trim()||null
+ image_url:uploadedImage||currentImageUrl
  };
 
  let result;
@@ -308,14 +350,25 @@ document.getElementById("productForm").addEventListener("submit",async function(
  }
 
  if(result.error){
- message("خطأ: "+result.error.message);
- return;
+ throw result.error;
  }
 
  message(editingId!==null?"تم تعديل المنتج بنجاح ❤️":"تمت إضافة المنتج بنجاح ❤️");
 
  resetForm();
  await loadProducts();
+
+ }catch(error){
+ message("خطأ: "+error.message);
+ console.error(error);
+ }finally{
+ saveButton.disabled=false;
+ if(editingId===null){
+ saveButton.textContent="حفظ المنتج";
+ }else{
+ saveButton.textContent="حفظ التعديلات";
+ }
+ }
 });
 
 async function deleteProduct(id){
