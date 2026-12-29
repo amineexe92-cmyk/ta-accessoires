@@ -3,42 +3,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TA ACCESSOIRES</title>
-
-  <link rel="icon" type="image/png" href="logo.png">
-
-  <style>
-    header {
-      text-align: center;
-      padding: 20px;
-    }
-
-    header img {
-      width: 170px;
-      height: 170px;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-  </style>
-</head>
-
-<header>
-  <img src="logo.png" alt="TA ACCESSOIRES">
-  <h1>TA ACCESSOIRES</h1>
-  <p>أناقتك تبدأ من التفاصيل</p>
-</header>
 <meta charset="UTF-8">
- <meta name="google-site-verification" content="aKzmSZbL7New9myte4WVHKL4It3WlRfc8xL4hCbdupk" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TA ACCESSOIRES</title>
+
+<link rel="icon" type="image/png" href="C734F01D-D069-4750-AAB0-665BC4EA05E4.png">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f8f6f2;color:#222}
 header{background:#171717;color:white;text-align:center;padding:25px}
-header h1{margin:0;font-size:28px}
+header img{width:170px;height:170px;object-fit:contain;border-radius:50%}
+header h1{margin:10px 0;font-size:28px}
 header p{color:#d8b878}
 nav{background:#252525;text-align:center;padding:14px}
 nav a{color:white;text-decoration:none;margin:10px}
@@ -54,23 +32,13 @@ nav a{color:white;text-decoration:none;margin:10px}
 .order{display:block;background:#16834a;color:white;text-decoration:none;padding:12px;border-radius:8px;margin-top:12px}
 .status{padding:25px;background:white;border-radius:10px;max-width:500px;margin:15px auto}
 footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:30px}
-button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15px}
-.admin-open{background:#b18a48;color:white;margin:15px}
-.admin{display:none;background:white;padding:20px;border-radius:12px;max-width:600px;margin:20px auto;box-shadow:0 3px 15px #0002;text-align:right}
-.admin input,.admin textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ddd;border-radius:7px;font-size:15px}
-.admin label{font-weight:bold}
-.save{background:#16834a;color:white;width:100%}
-.edit{background:#d9a441;color:white;margin:5px}
-.delete{background:#b52c2c;color:white;margin:5px}
-.logout{background:#333;color:white;margin-bottom:15px}
-.cancel{background:#777;color:white;margin:5px}
-.message{padding:10px;margin:10px 0;border-radius:7px;background:#f5f0e5}
-.admin-actions{margin-top:10px}
 </style>
 </head>
+
 <body>
 
 <header>
+<img src="C734F01D-D069-4750-AAB0-665BC4EA05E4.png" alt="TA ACCESSOIRES">
 <h1>TA ACCESSOIRES</h1>
 <p>أناقتك تبدأ من التفاصيل</p>
 </header>
@@ -93,58 +61,6 @@ button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15p
 </div>
 </section>
 
-<section class="section">
-<button class="admin-open" onclick="toggleAdmin()">⚙️ إدارة المتجر</button>
-
-<div class="admin" id="adminPanel">
-<h2>لوحة إدارة TA ACCESSOIRES</h2>
-
-<div id="loginArea">
-<p>دخول المسؤول</p>
-<label>البريد الإلكتروني</label>
-<input id="email" type="email" placeholder="Email">
-
-<label>كلمة المرور</label>
-<input id="password" type="password" placeholder="Password">
-
-<button class="save" onclick="login()">دخول</button>
-</div>
-
-<div id="managementArea" style="display:none">
-<button class="logout" onclick="logout()">تسجيل الخروج</button>
-
-<h3 id="formTitle">إضافة منتج جديد</h3>
-
-<form id="productForm">
-<label>اسم المنتج</label>
-<input id="name" required placeholder="اسم المنتج">
-
-<label>الوصف</label>
-<textarea id="description" placeholder="وصف المنتج"></textarea>
-
-<label>السعر بالدينار</label>
-<input id="price" type="number" min="0" required placeholder="السعر">
-
-<label>التصنيف</label>
-<input id="category" placeholder="مثلاً: إكسسوارات">
-
-<label>المخزون</label>
-<input id="stock" type="number" min="0" value="0">
-
-<label>اختيار صورة المنتج من الهاتف</label>
-<input id="image_file" type="file" accept="image/*">
-
-<p style="font-size:13px;color:#777">حجم الصورة الأقصى 5MB. عند تعديل منتج دون اختيار صورة جديدة، تبقى صورته القديمة.</p>
-
-<button class="save" type="submit" id="saveButton">حفظ المنتج</button>
-<button class="cancel" type="button" onclick="resetForm()">إلغاء التعديل</button>
-</form>
-
-<div id="adminMessage" class="message"></div>
-</div>
-</div>
-</section>
-
 <footer id="contact">
 <h3>TA ACCESSOIRES</h3>
 <p>للطلب والاستفسار تواصل معنا عبر واتساب ❤️</p>
@@ -153,292 +69,70 @@ button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15p
 <script>
 const SUPABASE_URL="https://fqjahzaipldqcobztcpo.supabase.co";
 const SUPABASE_KEY="sb_publishable_euew1wqHTtf2PdQyNLuu0A_t_gYkvTi";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const whatsapp="213794778684";
 
-let currentUser=null;
-let editingId=null;
-let currentImageUrl=null;
-
-function toggleAdmin(){
- const panel=document.getElementById("adminPanel");
- panel.style.display=panel.style.display==="block"?"none":"block";
-}
-
-function message(text){
- document.getElementById("adminMessage").textContent=text;
-}
-
-async function uploadProductImage(){
- const file=document.getElementById("image_file").files[0];
-
- if(!file)return null;
-
- if(!file.type.startsWith("image/")){
- throw new Error("اختار صورة فقط");
- }
-
- if(file.size>5*1024*1024){
- throw new Error("حجم الصورة لازم يكون أقل من 5MB");
- }
-
- const ext=file.name.split(".").pop().toLowerCase();
- const path=crypto.randomUUID()+"."+ext;
-
- const {error}=await db.storage
- .from("product-images")
- .upload(path,file,{upsert:false});
-
- if(error)throw error;
-
- const {data}=db.storage
- .from("product-images")
- .getPublicUrl(path);
-
- return data.publicUrl;
-}
-
 async function loadProducts(){
  const list=document.getElementById("productsList");
-
  const {data,error}=await db.from("products")
- .select("id,name,description,price,stock,category,image_url")
- .order("id",{ascending:false});
+   .select("id,name,description,price,stock,category,image_url")
+   .order("id",{ascending:false});
 
  if(error){
- list.textContent="تعذر تحميل المنتجات. حاول لاحقاً.";
- console.error(error);
- return;
+   list.textContent="تعذر تحميل المنتجات. حاول لاحقاً.";
+   return;
  }
 
  list.innerHTML="";
-
- if(!data || !data.length){
- list.textContent="قريباً، منتجات جديدة ❤️";
- return;
+ if(!data.length){
+   list.textContent="قريباً، منتجات جديدة ❤️";
+   return;
  }
 
  data.forEach(p=>{
- const card=document.createElement("div");
- card.className="card";
+   const card=document.createElement("div");
+   card.className="card";
 
- if(p.image_url){
- try{
- const url=new URL(p.image_url);
- if(url.protocol==="https:"||url.protocol==="http:"){
- const img=document.createElement("img");
- img.src=url.href;
- img.alt=p.name||"منتج";
- card.appendChild(img);
- }
- }catch(e){}
- }
+   if(p.image_url){
+     try{
+       const url=new URL(p.image_url);
+       if(url.protocol==="https:"||url.protocol==="http:"){
+         const img=document.createElement("img");
+         img.src=url.href;
+         img.alt=p.name||"منتج";
+         card.appendChild(img);
+       }
+     }catch(e){}
+   }
 
- const name=document.createElement("h3");
- name.textContent=p.name||"منتج";
- card.appendChild(name);
+   const name=document.createElement("h3");
+   name.textContent=p.name||"منتج";
+   card.appendChild(name);
 
- const desc=document.createElement("p");
- desc.textContent=p.description||"";
- card.appendChild(desc);
+   const desc=document.createElement("p");
+   desc.textContent=p.description||"";
+   card.appendChild(desc);
 
- const price=document.createElement("p");
- price.className="price";
- price.textContent=(p.price??"")+" دج";
- card.appendChild(price);
+   const price=document.createElement("p");
+   price.className="price";
+   price.textContent=(p.price??"")+" دج";
+   card.appendChild(price);
 
- const order=document.createElement("a");
- order.className="order";
- order.textContent="اطلب عبر واتساب";
- order.href="https://wa.me/"+whatsapp+"?text="+
- encodeURIComponent("السلام عليكم، حاب نطلب: "+p.name);
- order.target="_blank";
- order.rel="noopener";
- card.appendChild(order);
+   const order=document.createElement("a");
+   order.className="order";
+   order.textContent="اطلب عبر واتساب";
+   order.href="https://wa.me/"+whatsapp+"?text="+
+     encodeURIComponent("السلام عليكم، حاب نطلب: "+p.name);
+   order.target="_blank";
+   order.rel="noopener";
+   card.appendChild(order);
 
- if(currentUser){
- const actions=document.createElement("div");
- actions.className="admin-actions";
-
- const edit=document.createElement("button");
- edit.className="edit";
- edit.textContent="تعديل";
- edit.onclick=()=>editProduct(p);
-
- const del=document.createElement("button");
- del.className="delete";
- del.textContent="حذف";
- del.onclick=()=>deleteProduct(p.id);
-
- actions.append(edit,del);
- card.appendChild(actions);
- }
-
- list.appendChild(card);
+   list.appendChild(card);
  });
 }
 
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!email||!password){
- alert("أدخل البريد الإلكتروني وكلمة المرور");
- return;
- }
-
- const {data,error}=await db.auth.signInWithPassword({
- email,password
- });
-
- if(error){
- alert("فشل الدخول: "+error.message);
- return;
- }
-
- currentUser=data.user;
- showManagement();
- await loadProducts();
-}
-
-async function logout(){
- await db.auth.signOut();
- currentUser=null;
- document.getElementById("loginArea").style.display="block";
- document.getElementById("managementArea").style.display="none";
- resetForm();
- await loadProducts();
-}
-
-function showManagement(){
- document.getElementById("loginArea").style.display="none";
- document.getElementById("managementArea").style.display="block";
-}
-
-function editProduct(p){
- editingId=p.id;
- currentImageUrl=p.image_url||null;
-
- document.getElementById("name").value=p.name||"";
- document.getElementById("description").value=p.description||"";
- document.getElementById("price").value=p.price??"";
- document.getElementById("category").value=p.category||"";
- document.getElementById("stock").value=p.stock??0;
- document.getElementById("image_file").value="";
-
- document.getElementById("formTitle").textContent="تعديل المنتج";
- document.getElementById("saveButton").textContent="حفظ التعديلات";
-
- document.getElementById("adminPanel").style.display="block";
- document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function resetForm(){
- editingId=null;
- currentImageUrl=null;
- document.getElementById("productForm").reset();
- document.getElementById("stock").value=0;
- document.getElementById("formTitle").textContent="إضافة منتج جديد";
- document.getElementById("saveButton").textContent="حفظ المنتج";
-}
-
-document.getElementById("productForm").addEventListener("submit",async function(e){
- e.preventDefault();
-
- if(!currentUser){
- alert("يجب تسجيل الدخول أولاً");
- return;
- }
-
- const saveButton=document.getElementById("saveButton");
- saveButton.disabled=true;
- saveButton.textContent="جاري الحفظ...";
-
- try{
- const uploadedImage=await uploadProductImage();
-
- const product={
- name:document.getElementById("name").value.trim(),
- description:document.getElementById("description").value.trim(),
- price:Number(document.getElementById("price").value),
- category:document.getElementById("category").value.trim(),
- stock:Number(document.getElementById("stock").value||0),
- image_url:uploadedImage||currentImageUrl
- };
-
- let result;
-
- if(editingId!==null){
- result=await db.from("products")
- .update(product).eq("id",editingId);
- }else{
- result=await db.from("products").insert(product);
- }
-
- if(result.error){
- throw result.error;
- }
-
- message(editingId!==null?"تم تعديل المنتج بنجاح ❤️":"تمت إضافة المنتج بنجاح ❤️");
-
- resetForm();
- await loadProducts();
-
- }catch(error){
- message("خطأ: "+error.message);
- console.error(error);
- }finally{
- saveButton.disabled=false;
- if(editingId===null){
- saveButton.textContent="حفظ المنتج";
- }else{
- saveButton.textContent="حفظ التعديلات";
- }
- }
-});
-
-async function deleteProduct(id){
- if(!currentUser)return;
-
- if(!confirm("هل أنت متأكد من حذف هذا المنتج؟"))return;
-
- const {error}=await db.from("products").delete().eq("id",id);
-
- if(error){
- alert("خطأ أثناء الحذف: "+error.message);
- return;
- }
-
- alert("تم حذف المنتج");
- await loadProducts();
-}
-
-async function initialize(){
- const {data}=await db.auth.getSession();
-
- if(data.session){
- currentUser=data.session.user;
- showManagement();
- }
-
- db.auth.onAuthStateChange((event,session)=>{
- currentUser=session?.user||null;
-
- if(currentUser){
- showManagement();
- }else{
- document.getElementById("loginArea").style.display="block";
- document.getElementById("managementArea").style.display="none";
- }
-
- loadProducts();
- });
-
- await loadProducts();
-}
-
-initialize();
+loadProducts();
 </script>
+
 </body>
 </html>
